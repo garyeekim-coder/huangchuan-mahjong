@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142b25">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="gaming">
+  <meta name="description" content="用房间码和朋友一起打潢川麻将。两到四位真人，空位由电脑补齐。">
+  <title>潢川麻将</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到牌桌</a>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="潢川麻将首页"><img src="/assets/tiles/svg/z7.svg" alt="" width="28" height="40"> 潢川麻将</a>
+    <div class="topbar-actions">
+      <button class="quiet" id="sound-toggle" type="button" aria-label="牌桌音效" aria-pressed="true">音效开</button>
+      <button class="quiet" id="show-rules" type="button">查看规则</button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="lobby hero" id="lobby" data-enter>
+      <div class="lobby-copy">
+        <p class="locality">河南 · 信阳 · 潢川</p>
+        <h1>潢川麻将</h1>
+        <p class="summary">2–4 位真人同桌，电脑补齐空位。</p>
+        <form id="room-form">
+          <label for="name">你的昵称</label>
+          <input id="name" name="name" maxlength="12" autocomplete="nickname" required>
+          <div id="join-field" hidden>
+            <label for="code">房间码</label>
+            <input id="code" name="code" maxlength="8" inputmode="numeric" spellcheck="false" autocapitalize="characters">
+          </div>
+          <div class="buttons">
+            <button id="submit-room">创建房间</button>
+            <button type="button" class="secondary" id="toggle-join">加入房间</button>
+          </div>
+        </form>
+        <button type="button" class="secondary" id="return-room" hidden>返回原房间</button>
+      </div>
+      <div class="showcase" aria-hidden="true">
+        <div class="rim">
+          <div class="felt">
+            <div class="sample-top"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="sample-side left"><i></i><i></i><i></i><i></i></div>
+            <div class="stamp"><span>潢川</span><span>麻將</span></div>
+            <div class="sample-side right"><i></i><i></i><i></i><i></i></div>
+            <div class="sample-hand"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="room" hidden aria-label="房间和牌桌"></section>
+    <p id="message" class="message" role="status" hidden></p>
+  </main>
+  <dialog id="rename-room-seat" aria-labelledby="rename-title">
+    <h2 id="rename-title">修改昵称</h2>
+    <form id="rename-form">
+      <label for="new-name">你的昵称</label>
+      <input id="new-name" name="name" maxlength="12" autocomplete="nickname" required autofocus>
+      <p id="rename-error" class="form-error" role="alert" hidden></p>
+      <div class="buttons">
+        <button>保存昵称</button>
+        <button type="button" id="cancel-rename" class="secondary">取消</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="reopen-room" aria-labelledby="reopen-title">
+    <h2 id="reopen-title">结束本局，重新开桌</h2>
+    <p>进行中的这一局不计分。重开后本桌积分清零，其他玩家需要重新入座。</p>
+    <form method="dialog" class="buttons">
+      <button value="same">沿用原房间码</button>
+      <button class="secondary" value="new">生成新房间码</button>
+      <button class="quiet" value="cancel" autofocus>取消</button>
+    </form>
+  </dialog>
+  <dialog id="rules">
+    <form method="dialog"><button class="quiet" aria-label="关闭规则">关闭</button></form>
+    <h2>潢川麻将规则</h2>
+    <p>四人桌。用万、筒、条和中发白。不能吃，须主动喊听才能胡。喊听以后可以自摸或点炮胡，不能碰，只有听口完全一样才可以杠。一炮多响时可以同时胡牌。</p>
+    <h3>算嘴</h3>
+    <p>门清、上听、每断一门、每坎儿、一组中发白、缺幺各一嘴。坎儿指手里三张一样的牌，碰牌和回头杠不算坎儿。缺幺指整手没有一和九。暗杠两嘴。点炮胡一嘴，自摸两嘴。</p>
+    <h3>算番</h3>
+    <p>碰碰胡、一条龙各一番，假红三番，真红四番，清一色、大吊车、七对各五番，豪七六番，双豪七七番。真红要有一组中发白，假红的中发白可以成对或成坎儿。</p>
+    <p>符合的番数相加。双豪七、豪七、七对叠加是十八番，结算时再加一番，共十九番。碰碰胡、七对、豪七、双豪七各算一嘴。豪七里同一种四张只算暗杠的两嘴。</p>
+    <h3>结算</h3>
+    <p>普通胡牌有几嘴就算几分。有番的胡牌把符合的番数相加，再加一番，然后乘嘴数，不封顶。放炮者单独付分，自摸由另外三家各付。一分折算 ¥0.01，金额仅供记分。</p>
+    <p class="asset-credit"><a href="/assets/tiles/README.md">牌面来源与授权</a> · <a href="/assets/tiles/LICENSE-GPL-2.0-s1.txt">幺鸡图案 GPL 许可</a></p>
+  </dialog>
+</body>
+</html>

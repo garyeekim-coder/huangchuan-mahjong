@@ -1,0 +1,11 @@
+.taste-skill/
+.worker-check/
+.wrangler/
+.wrangler-check.log
+.env*
+.dev.vars*
+*.pem
+*.key
+*.p12
+*.pfx
+node_modules/

@@ -1,9 +1,45 @@
-# 潢川麻将 · 牌面素材
+# 潢川麻将
 
-立体仿真麻将牌面，共 36 张（34 种牌 + 中式白板备选 + 牌背）。
+这是按本次讨论中的潢川打法制作的四人手机网页。房间支持两人加两台电脑、三人加一台电脑和四人全真人。
 
-![预览](assets/tiles/preview.png)
+## 开一桌
 
-- 素材目录：`assets/tiles/`（`svg/`、`png/`、`tiles.json`）
-- 命名与授权说明：[assets/tiles/README.md](assets/tiles/README.md)
-- 给 Codex 的更新指令：[assets/tiles/CODEX_PROMPT.md](assets/tiles/CODEX_PROMPT.md)
+1. 在这台电脑上双击 [启动麻将.cmd](启动麻将.cmd)。也可以在本目录运行 `node server.mjs`。
+2. 电脑上访问 `http://localhost:4173`。同一 Wi-Fi 下的手机访问启动窗口里显示的「局域网」地址。
+3. 由一人创建房间，把网页地址和房间码发给牌友。到齐后由房主点击「开始打牌」。启动窗口需要在牌局期间保持打开。
+
+手牌先点选再出牌。能听时会显示「喊听并出牌」和听口。关掉网页后，在原浏览器打开网页并选择「返回原房间」可回到原座位。局末可查看每一嘴、每一番和各家得失分，按一分一分钱显示折算金额。
+
+房主可以选择「重新开桌」，然后沿用原房间码或生成新码。重开会取消正在进行的一局、清空本桌积分，并回到等候页。其他玩家需要用房主发来的房间码或邀请链接重新入座。
+
+## 第一版采用的约定
+
+- 首局房主坐庄，之后轮庄。牌摸完无人胡则流局。杠后从牌尾补牌。
+- 喊听后平时摸到什么就打什么。碰和杠与胡同时发生时先处理胡。多个玩家想碰或杠时，按放炮者之后的座次处理。
+- 只有暗杠的手牌仍算门清。七对可以有四张同牌，每组四张算暗杠两嘴。双豪七也算一嘴，和豪七、七对各一嘴叠加。
+- 同一手牌有多种拆法时，使用得分最高的合法拆法。大吊车要求四副碰杠露出或暗杠，其中至少一副公开，手里留一张单吊。
+- 网页里的金额是折算显示。
+
+## 跨网版
+
+跨网版配置在 `wrangler.jsonc`。它使用 Cloudflare Workers 和每桌独立的 Durable Object，房间状态在云端同步。新房间使用四位数字码。十二小时没有创建、入座或打牌操作的房间会过期。已有的局域网牌局和云端牌局各自保存。
+
+线上地址为 [潢川麻将](https://huangchuan-mahjong.gary-ee-kim.workers.dev/)。玩家打开同一个地址、输入昵称和房间码即可加入。具体的免费额度见 [Cloudflare Workers 定价](https://developers.cloudflare.com/workers/platform/pricing/)。
+
+使用 Wrangler 的 `deploy --dry-run` 打包检查或用 `dev --local` 在本机验证。以意大利为主要访问地区，服务器优先在西欧建立房间。
+
+## 本地验证
+
+依赖 Node.js 22 或以上，无第三方包。运行 `npm test` 可验证房间、牌局流程及主要算分规则。
+
+## 牌面
+
+原素材在 [assets/tiles/](assets/tiles/)，包含 36 张牌面的 SVG 和 PNG、映射表、[命名与授权说明](assets/tiles/README.md)和[原牌面接入说明](assets/tiles/CODEX_PROMPT.md)。
+
+![整套牌面预览](assets/tiles/preview.png)
+
+网页使用[这一版素材](https://github.com/garyeekim-coder/huangchuan-mahjong/tree/e4b380f565243df81fa0175dee5d2505df65ae9f/assets/tiles)中的 30 张正面和牌背，运行文件保存在 `public/assets/tiles/svg/`，白板选用蓝框版 `z5b`。该目录上一层保留原素材说明、完整映射及幺鸡图案的 GPL 许可。
+
+## 协作
+
+开始工作前先拉取 `main`，再阅读 [协作记录.md](协作记录.md)。修改并验证后，在协作记录顶部补一条说明，随代码一起提交和推送。部署 Cloudflare 前请项目负责人确认。
