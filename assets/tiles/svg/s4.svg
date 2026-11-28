@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-12 -8 324 464" width="324" height="464">
+<defs>
+  <linearGradient id="s4-face" x1="0" y1="0" x2="0.35" y2="1">
+    <stop offset="0" stop-color="#fffdf7"/><stop offset="0.55" stop-color="#f8f2e4"/><stop offset="1" stop-color="#ece2cb"/>
+  </linearGradient>
+  <linearGradient id="s4-ivoryside" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#e6dcc3"/><stop offset="1" stop-color="#cbbf9f"/>
+  </linearGradient>
+  <linearGradient id="s4-jade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1f8a5e"/><stop offset="1" stop-color="#0b4a33"/>
+  </linearGradient>
+  <linearGradient id="s4-jadeface" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0" stop-color="#2fa673"/><stop offset="0.6" stop-color="#178256"/><stop offset="1" stop-color="#0e6141"/>
+  </linearGradient>
+  <linearGradient id="s4-gloss" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0.75"/><stop offset="0.35" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="s4-shadow" x="-20%" y="-20%" width="140%" height="140%">
+    <feGaussianBlur stdDeviation="6"/>
+  </filter>
+</defs>
+<rect x="2" y="16" width="300" height="430" rx="30" fill="#000" opacity="0.28" filter="url(#s4-shadow)"/>
+<rect x="0" y="14" width="300" height="426" rx="30" fill="url(#s4-jade)"/>
+<rect x="0" y="6" width="300" height="410" rx="30" fill="url(#s4-ivoryside)"/>
+<rect x="0" y="0" width="300" height="400" rx="30" fill="url(#s4-face)"/>
+<rect x="3" y="3" width="294" height="394" rx="27" fill="none" stroke="#ffffff" stroke-opacity="0.9" stroke-width="3"/>
+<rect x="0" y="0" width="300" height="400" rx="30" fill="none" stroke="#b9ab88" stroke-opacity="0.55" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" x="27.0" y="36.0" width="246.0" height="328.0" viewBox="0 0 300 400"><defs xmlns:osb="http://www.openswatchbook.org/uri/2009/osb" id="s4-defs4">
+    <linearGradient id="s4-linearGradient10055" osb:paint="solid">
+      <stop style="stop-color:#000000;stop-opacity:1;" offset="0" id="s4-stop10057"/>
+    </linearGradient>
+    <marker orient="auto" refY="0" refX="0" id="s4-Arrow1Lstart" style="overflow:visible">
+      <path id="s4-path4978" d="M 0,0 5,-5 -12.5,0 5,5 0,0 Z" style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#ff5c00;stroke-width:1pt;stroke-opacity:1" transform="matrix(0.8,0,0,0.8,10,0)"/>
+    </marker>
+    <clipPath clipPathUnits="userSpaceOnUse" id="s4-clipPath4243">
+      <circle style="opacity:1;fill:#000000;fill-opacity:0.29670332;fill-rule:nonzero;stroke:#000000;stroke-width:19.13299942;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" id="s4-circle4245" cx="-264.65997" cy="-198.20665" r="293.95438"/>
+    </clipPath>
+    <clipPath clipPathUnits="userSpaceOnUse" id="s4-clipPath7847">
+      <ellipse style="opacity:1;fill:#822600;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:12;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" id="s4-ellipse7849" cx="394" cy="552.36218" rx="349.49533" ry="216"/>
+    </clipPath>
+    <clipPath clipPathUnits="userSpaceOnUse" id="s4-clipPath4243-1">
+      <circle style="opacity:1;fill:#000000;fill-opacity:0.29670332;fill-rule:nonzero;stroke:#000000;stroke-width:19.13299942;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" id="s4-circle4245-4" cx="-264.65997" cy="-198.20665" r="293.95438"/>
+    </clipPath>
+    <clipPath clipPathUnits="userSpaceOnUse" id="s4-clipPath7876">
+      <circle style="opacity:1;fill:#000000;fill-opacity:0.29670332;fill-rule:nonzero;stroke:#000000;stroke-width:19.13299942;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" id="s4-circle7878" cx="-264.65997" cy="-198.20665" r="293.95438"/>
+    </clipPath>
+    <clipPath clipPathUnits="userSpaceOnUse" id="s4-clipPath14693">
+      <rect style="opacity:1;fill:#a53c3c;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" id="s4-rect14695" width="131.78395" height="168.82127" x="-332.59583" y="383.49765" rx="1.2551664" ry="3.7514515" transform="matrix(0.99939083,-0.03489951,0.03489951,0.99939083,0,0)"/>
+    </clipPath>
+    <clipPath clipPathUnits="userSpaceOnUse" id="s4-clipPath14952">
+      <ellipse style="opacity:1;fill:#a53c3c;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" id="s4-ellipse14954" cx="-271.34384" cy="647.25604" rx="69.057365" ry="116.91089" transform="matrix(0.99939083,-0.03489951,0.03489951,0.99939083,0,0)"/>
+    </clipPath>
+    <pattern y="0" x="0" height="6" width="6" patternUnits="userSpaceOnUse" id="s4-EMFhbasepattern"/>
+    <pattern y="0" x="0" height="6" width="6" patternUnits="userSpaceOnUse" id="s4-EMFhbasepattern-5"/>
+    <pattern y="0" x="0" height="6" width="6" patternUnits="userSpaceOnUse" id="s4-EMFhbasepattern-0"/>
+    <pattern y="0" x="0" height="6" width="6" patternUnits="userSpaceOnUse" id="s4-EMFhbasepattern-8"/>
+    <pattern y="0" x="0" height="6" width="6" patternUnits="userSpaceOnUse" id="s4-EMFhbasepattern-1"/>
+    <pattern y="0" x="0" height="6" width="6" patternUnits="userSpaceOnUse" id="s4-EMFhbasepattern-10"/>
+  </defs>
+  <g id="s4-layer1" transform="translate(0,-652.36216)">
+    <g id="s4-g4328">
+      <g id="s4-g4275" transform="matrix(0.95915654,0,0,0.95915654,-71.525046,235.23614)">
+        <ellipse ry="19.097431" rx="24.680117" cy="680.42645" cx="135.05489" id="s4-ellipse4277" style="opacity:1;fill:#004900;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:30;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"/>
+        <ellipse ry="19.097431" rx="24.680117" style="opacity:1;fill:#004900;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:30;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" id="s4-ellipse4280" cx="164.01987" cy="680.42645"/>
+        <ellipse ry="19.097431" rx="24.680117" style="opacity:1;fill:#004900;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:30;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" id="s4-ellipse4282" cx="133.83817" cy="829.79926"/>
+        <path id="s4-path4284" d="m 149.58492,818.81626 0,-134.67362" style="fill:none;fill-rule:evenodd;stroke:#004900;stroke-width:55.00000381;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"/>
+        <ellipse ry="19.097431" rx="24.680117" cy="829.79926" cx="165.64214" id="s4-ellipse4286" style="opacity:1;fill:#004900;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:30;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"/>
+        <ellipse ry="25.370163" rx="32.786533" cy="748.83081" cx="160.99481" id="s4-ellipse4288" style="opacity:1;fill:#004900;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:30;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"/>
+        <ellipse ry="25.370163" rx="32.786533" style="opacity:1;fill:#004900;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:30;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" id="s4-ellipse4290" cx="138.32327" cy="748.83081"/>
+        <path id="s4-path4292" d="m 149.58492,685.72349 0,37.84241" style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:12.51099205;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"/>
+        <path style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:12.51099205;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" d="m 149.58491,777.56215 0,46.73373" id="s4-path4294"/>
+        <ellipse cy="683.5329" cx="149.58495" id="s4-ellipse4296" style="opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:10;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" rx="8.9920015" ry="8.6974945"/>
+        <path style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:10.42582703;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" d="m 140.22861,761.81761 c 4.22825,-6.44075 15.55968,-6.16314 19.11822,0" id="s4-path4298"/>
+        <path id="s4-path4300" d="m 140.22861,743.53117 c 4.22825,-6.44075 15.55968,-6.16314 19.11822,0" style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:10.42582703;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"/>
+      </g>
+      <g transform="matrix(0.95915654,0,0,0.95915654,83.750227,235.23614)" id="s4-g4302">
+        <ellipse style="opacity:1;fill:#004900;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:30;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" id="s4-ellipse4304" cx="135.05489" cy="680.42645" rx="24.680117" ry="19.097431"/>
+        <ellipse cy="680.42645" cx="164.01987" id="s4-ellipse4306" style="opacity:1;fill:#004900;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:30;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" rx="24.680117" ry="19.097431"/>
+        <ellipse cy="829.79926" cx="133.83817" id="s4-ellipse4308" style="opacity:1;fill:#004900;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:30;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" rx="24.680117" ry="19.097431"/>
+        <path style="fill:none;fill-rule:evenodd;stroke:#004900;stroke-width:55.00000381;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" d="m 149.58492,818.81626 0,-134.67362" id="s4-path4310"/>
+        <ellipse style="opacity:1;fill:#004900;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:30;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" id="s4-ellipse4312" cx="165.64214" cy="829.79926" rx="24.680117" ry="19.097431"/>
+        <ellipse style="opacity:1;fill:#004900;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:30;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" id="s4-ellipse4314" cx="160.99481" cy="748.83081" rx="32.786533" ry="25.370163"/>
+        <ellipse cy="748.83081" cx="138.32327" id="s4-ellipse4316" style="opacity:1;fill:#004900;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:30;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" rx="32.786533" ry="25.370163"/>
+        <path style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:12.51099205;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" d="m 149.58492,685.72349 0,37.84241" id="s4-path4318"/>
+        <path id="s4-path4320" d="m 149.58491,777.56215 0,46.73373" style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:12.51099205;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"/>
+        <ellipse ry="8.6974945" rx="8.9920015" style="opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:10;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" id="s4-ellipse4322" cx="149.58495" cy="683.5329"/>
+        <path id="s4-path4324" d="m 140.22861,761.81761 c 4.22825,-6.44075 15.55968,-6.16314 19.11822,0" style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:10.42582703;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"/>
+        <path style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:10.42582703;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" d="m 140.22861,743.53117 c 4.22825,-6.44075 15.55968,-6.16314 19.11822,0" id="s4-path4326"/>
+      </g>
+      <g transform="matrix(0.95915654,0,0,0.95915654,-71.525046,26.803561)" id="s4-g4337">
+        <ellipse style="opacity:1;fill:#004900;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:30;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" id="s4-ellipse4339" cx="135.05489" cy="680.42645" rx="24.680117" ry="19.097431"/>
+        <ellipse cy="680.42645" cx="164.01987" id="s4-ellipse4341" style="opacity:1;fill:#004900;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:30;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" rx="24.680117" ry="19.097431"/>
+        <ellipse cy="829.79926" cx="133.83817" id="s4-ellipse4343" style="opacity:1;fill:#004900;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:30;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" rx="24.680117" ry="19.097431"/>
+        <path style="fill:none;fill-rule:evenodd;stroke:#004900;stroke-width:55.00000381;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" d="m 149.58492,818.81626 0,-134.67362" id="s4-path4345"/>
+        <ellipse style="opacity:1;fill:#004900;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:30;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" id="s4-ellipse4347" cx="165.64214" cy="829.79926" rx="24.680117" ry="19.097431"/>
+        <ellipse style="opacity:1;fill:#004900;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:30;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" id="s4-ellipse4349" cx="160.99481" cy="748.83081" rx="32.786533" ry="25.370163"/>
+        <ellipse cy="748.83081" cx="138.32327" id="s4-ellipse4351" style="opacity:1;fill:#004900;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:30;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" rx="32.786533" ry="25.370163"/>
+        <path style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:12.51099205;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" d="m 149.58492,685.72349 0,37.84241" id="s4-path4353"/>
+        <path id="s4-path4355" d="m 149.58491,777.56215 0,46.73373" style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:12.51099205;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"/>
+        <ellipse ry="8.6974945" rx="8.9920015" style="opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:10;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" id="s4-ellipse4357" cx="149.58495" cy="683.5329"/>
+        <path id="s4-path4359" d="m 140.22861,761.81761 c 4.22825,-6.44075 15.55968,-6.16314 19.11822,0" style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:10.42582703;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"/>
+        <path style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:10.42582703;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" d="m 140.22861,743.53117 c 4.22825,-6.44075 15.55968,-6.16314 19.11822,0" id="s4-path4361"/>
+      </g>
+      <g id="s4-g4248" transform="matrix(0.95915654,0,0,0.95915654,83.750227,26.803561)">
+        <ellipse ry="19.097431" rx="24.680117" cy="680.42645" cx="135.05489" id="s4-ellipse4250" style="opacity:1;fill:#004900;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:30;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"/>
+        <ellipse ry="19.097431" rx="24.680117" style="opacity:1;fill:#004900;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:30;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" id="s4-ellipse4253" cx="164.01987" cy="680.42645"/>
+        <ellipse ry="19.097431" rx="24.680117" style="opacity:1;fill:#004900;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:30;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" id="s4-ellipse4255" cx="133.83817" cy="829.79926"/>
+        <path id="s4-path4257" d="m 149.58492,818.81626 0,-134.67362" style="fill:none;fill-rule:evenodd;stroke:#004900;stroke-width:55.00000381;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"/>
+        <ellipse ry="19.097431" rx="24.680117" cy="829.79926" cx="165.64214" id="s4-ellipse4259" style="opacity:1;fill:#004900;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:30;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"/>
+        <ellipse ry="25.370163" rx="32.786533" cy="748.83081" cx="160.99481" id="s4-ellipse4261" style="opacity:1;fill:#004900;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:30;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"/>
+        <ellipse ry="25.370163" rx="32.786533" style="opacity:1;fill:#004900;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:30;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" id="s4-ellipse4263" cx="138.32327" cy="748.83081"/>
+        <path id="s4-path4265" d="m 149.58492,685.72349 0,37.84241" style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:12.51099205;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"/>
+        <path style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:12.51099205;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" d="m 149.58491,777.56215 0,46.73373" id="s4-path4267"/>
+        <ellipse cy="683.5329" cx="149.58495" id="s4-ellipse4269" style="opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:10;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" rx="8.9920015" ry="8.6974945"/>
+        <path style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:10.42582703;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" d="m 140.22861,761.81761 c 4.22825,-6.44075 15.55968,-6.16314 19.11822,0" id="s4-path4271"/>
+        <path id="s4-path4273" d="m 140.22861,743.53117 c 4.22825,-6.44075 15.55968,-6.16314 19.11822,0" style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:10.42582703;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"/>
+      </g>
+    </g>
+  </g>
+</svg><rect x="0" y="0" width="300" height="400" rx="30" fill="url(#s4-gloss)" opacity="0.35"/></svg>

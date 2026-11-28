@@ -1,0 +1,226 @@
+{
+  "tileSize": {
+    "viewBox": "-12 -8 324 464",
+    "faceWidth": 300,
+    "faceHeight": 400,
+    "thickness": 40
+  },
+  "tiles": [
+    {
+      "id": "m1",
+      "name": "一万",
+      "svg": "svg/m1.svg",
+      "png": "png/m1.png"
+    },
+    {
+      "id": "m2",
+      "name": "二万",
+      "svg": "svg/m2.svg",
+      "png": "png/m2.png"
+    },
+    {
+      "id": "m3",
+      "name": "三万",
+      "svg": "svg/m3.svg",
+      "png": "png/m3.png"
+    },
+    {
+      "id": "m4",
+      "name": "四万",
+      "svg": "svg/m4.svg",
+      "png": "png/m4.png"
+    },
+    {
+      "id": "m5",
+      "name": "五万",
+      "svg": "svg/m5.svg",
+      "png": "png/m5.png"
+    },
+    {
+      "id": "m6",
+      "name": "六万",
+      "svg": "svg/m6.svg",
+      "png": "png/m6.png"
+    },
+    {
+      "id": "m7",
+      "name": "七万",
+      "svg": "svg/m7.svg",
+      "png": "png/m7.png"
+    },
+    {
+      "id": "m8",
+      "name": "八万",
+      "svg": "svg/m8.svg",
+      "png": "png/m8.png"
+    },
+    {
+      "id": "m9",
+      "name": "九万",
+      "svg": "svg/m9.svg",
+      "png": "png/m9.png"
+    },
+    {
+      "id": "p1",
+      "name": "一筒",
+      "svg": "svg/p1.svg",
+      "png": "png/p1.png"
+    },
+    {
+      "id": "p2",
+      "name": "二筒",
+      "svg": "svg/p2.svg",
+      "png": "png/p2.png"
+    },
+    {
+      "id": "p3",
+      "name": "三筒",
+      "svg": "svg/p3.svg",
+      "png": "png/p3.png"
+    },
+    {
+      "id": "p4",
+      "name": "四筒",
+      "svg": "svg/p4.svg",
+      "png": "png/p4.png"
+    },
+    {
+      "id": "p5",
+      "name": "五筒",
+      "svg": "svg/p5.svg",
+      "png": "png/p5.png"
+    },
+    {
+      "id": "p6",
+      "name": "六筒",
+      "svg": "svg/p6.svg",
+      "png": "png/p6.png"
+    },
+    {
+      "id": "p7",
+      "name": "七筒",
+      "svg": "svg/p7.svg",
+      "png": "png/p7.png"
+    },
+    {
+      "id": "p8",
+      "name": "八筒",
+      "svg": "svg/p8.svg",
+      "png": "png/p8.png"
+    },
+    {
+      "id": "p9",
+      "name": "九筒",
+      "svg": "svg/p9.svg",
+      "png": "png/p9.png"
+    },
+    {
+      "id": "s1",
+      "name": "一条（幺鸡）",
+      "svg": "svg/s1.svg",
+      "png": "png/s1.png"
+    },
+    {
+      "id": "s2",
+      "name": "二条",
+      "svg": "svg/s2.svg",
+      "png": "png/s2.png"
+    },
+    {
+      "id": "s3",
+      "name": "三条",
+      "svg": "svg/s3.svg",
+      "png": "png/s3.png"
+    },
+    {
+      "id": "s4",
+      "name": "四条",
+      "svg": "svg/s4.svg",
+      "png": "png/s4.png"
+    },
+    {
+      "id": "s5",
+      "name": "五条",
+      "svg": "svg/s5.svg",
+      "png": "png/s5.png"
+    },
+    {
+      "id": "s6",
+      "name": "六条",
+      "svg": "svg/s6.svg",
+      "png": "png/s6.png"
+    },
+    {
+      "id": "s7",
+      "name": "七条",
+      "svg": "svg/s7.svg",
+      "png": "png/s7.png"
+    },
+    {
+      "id": "s8",
+      "name": "八条",
+      "svg": "svg/s8.svg",
+      "png": "png/s8.png"
+    },
+    {
+      "id": "s9",
+      "name": "九条",
+      "svg": "svg/s9.svg",
+      "png": "png/s9.png"
+    },
+    {
+      "id": "z1",
+      "name": "东风",
+      "svg": "svg/z1.svg",
+      "png": "png/z1.png"
+    },
+    {
+      "id": "z2",
+      "name": "南风",
+      "svg": "svg/z2.svg",
+      "png": "png/z2.png"
+    },
+    {
+      "id": "z3",
+      "name": "西风",
+      "svg": "svg/z3.svg",
+      "png": "png/z3.png"
+    },
+    {
+      "id": "z4",
+      "name": "北风",
+      "svg": "svg/z4.svg",
+      "png": "png/z4.png"
+    },
+    {
+      "id": "z5",
+      "name": "白板",
+      "svg": "svg/z5.svg",
+      "png": "png/z5.png"
+    },
+    {
+      "id": "z6",
+      "name": "发财",
+      "svg": "svg/z6.svg",
+      "png": "png/z6.png"
+    },
+    {
+      "id": "z7",
+      "name": "红中",
+      "svg": "svg/z7.svg",
+      "png": "png/z7.png"
+    },
+    {
+      "id": "z5b",
+      "name": "白板（带蓝框，中式）",
+      "svg": "svg/z5b.svg",
+      "png": "png/z5b.png"
+    },
+    {
+      "id": "back",
+      "name": "牌背",
+      "svg": "svg/back.svg",
+      "png": "png/back.png"
+    }
+  ]
+}
