@@ -4,8 +4,8 @@ import { networkInterfaces } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { TILE_ASSET_DIRECTORY, TILE_ASSET_IDS } from './public/tiles.js';
 import {
-  BOT_DELAY, ROOM_LIFETIME, RoomError, adoptRoom, dispatchRoom, endpointOf, newRoom,
-  nextBot, parseInput, requestRoom, runBot,
+  ACTION_DELAY, ROOM_LIFETIME, RoomError, adoptRoom, dispatchRoom, endpointOf, newRoom,
+  nextAutomatic, parseInput, requestRoom, runAutomatic,
 } from './room.mjs';
 
 const files = {
@@ -44,18 +44,18 @@ async function readBody(request) {
   return parseInput(body);
 }
 
-function advanceBots(room) {
+function advanceAutomatic(room) {
   if (room.timer) return;
-  const action = nextBot(room);
+  const action = nextAutomatic(room);
   if (!action) return;
   room.timer = setTimeout(() => {
     room.timer = null;
-    runBot(room, action, Date.now());
-    advanceBots(room);
-  }, BOT_DELAY);
+    runAutomatic(room, action, Date.now());
+    advanceAutomatic(room);
+  }, ACTION_DELAY);
 }
 
-function cancelBot(room) {
+function cancelAutomatic(room) {
   clearTimeout(room.timer);
   room.timer = null;
 }
@@ -87,7 +87,7 @@ export function makeServer() {
       if (endpoint === 'create' || endpoint === 'reopen') {
         for (const [code, oldRoom] of rooms) {
           if (now - oldRoom.touched >= ROOM_LIFETIME) {
-            cancelBot(oldRoom);
+            cancelAutomatic(oldRoom);
             rooms.delete(code);
           }
         }
@@ -95,7 +95,7 @@ export function makeServer() {
       const result = await dispatchRoom(endpoint, input, (code, operation, payload) => {
         let room = rooms.get(code);
         if (room && now - room.touched >= ROOM_LIFETIME) {
-          cancelBot(room);
+          cancelAutomatic(room);
           rooms.delete(code);
           room = undefined;
         }
@@ -114,8 +114,8 @@ export function makeServer() {
         }
         const result = requestRoom(room, operation, payload, now);
         if (['start', 'play', 'reopen'].includes(operation)) {
-          cancelBot(room);
-          advanceBots(room);
+          cancelAutomatic(room);
+          advanceAutomatic(room);
         }
         return result;
       });

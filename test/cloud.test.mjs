@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { handleRequest, RoomStorage } from '../worker.mjs';
+import { newRoom, ROOM_LIFETIME } from '../room.mjs';
+import { player, startGame } from '../game.mjs';
+import { waits } from '../rules.mjs';
 
 function localWorker({ failBeforeAdopt = false } = {}) {
   const rooms = new Map();
@@ -57,6 +60,37 @@ function workerClient(options) {
 }
 
 const credentials = ({ token, code }) => ({ token, code });
+
+test('云端唤醒旧房间的自动出牌，在无浏览器操作时也会打出普通牌', async () => {
+  const code = '4826';
+  const startedAt = Date.now();
+  const room = newRoom(code, startedAt);
+  room.players = ['房主', '客人', '另一个客人', '第四位玩家'].map(name => player(name));
+  room.tokens = ['host', 'guest'];
+  room.round = 1;
+  room.game = startGame(room.players);
+  const waiting = [0, 1, 2, 3, 4, 5, 9, 10, 11, 18, 19, 20, 27];
+  room.game.seats[0].hand = [...waiting, 14];
+  room.game.seats[0].ready = waits(waiting, []);
+  room.game.drawn = 14;
+  let pending = startedAt + ROOM_LIFETIME;
+  let saved = room;
+  const storage = new RoomStorage({
+    get: async () => structuredClone(saved),
+    put: async (_key, value) => { saved = value; },
+    getAlarm: async () => pending,
+    setAlarm: async time => { pending = time; },
+  });
+  const state = await storage.fetch(new Request('https://mahjong.test/api/state', {
+    method: 'POST',
+    body: JSON.stringify({ token: 'guest', code }),
+  }));
+  assert.equal(state.status, 200);
+  assert.ok(pending < startedAt + 5000);
+  await storage.alarm();
+  assert.equal(saved.game.seats[0].discards.at(-1).tile, 14);
+  assert.equal(saved.revision, 1);
+});
 
 test('等候页改名同步给同桌，保存原座位，开局后关闭改名', async () => {
   const { post } = workerClient();

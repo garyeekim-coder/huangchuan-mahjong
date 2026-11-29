@@ -122,6 +122,18 @@ form input { color: var(--ink); background: #0e1b17; min-height: 46px; width: 10
 .participant strong { overflow-wrap: anywhere; }
 .participant > span { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
 .participant.active { border-color: var(--accent); }
+.turn-ring {
+  display: inline-block;
+  width: .85em;
+  height: .85em;
+  flex: none;
+  border: 2px solid #92734e;
+  border-top-color: var(--accent);
+  border-right-color: var(--accent);
+  border-radius: 50%;
+  animation: turn-ring 5s linear infinite;
+}
+@keyframes turn-ring { to { transform: rotate(1turn); } }
 .participant.empty { color: var(--muted); }
 .dealer, .ready-tag { color: var(--accent); font-size: 11px; }
 .table {

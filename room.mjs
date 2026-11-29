@@ -1,9 +1,9 @@
 import { randomBytes, randomInt } from 'node:crypto';
-import { botAction, gameView, play, player, startGame } from './game.mjs';
+import { automaticAction, gameView, play, player, startGame } from './game.mjs';
 
 const alphabet = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 export const ROOM_LIFETIME = 12 * 60 * 60 * 1000;
-export const BOT_DELAY = 380;
+export const ACTION_DELAY = 380;
 export const endpointOf = path => /^\/api\/(create|join|state|start|play|reopen|rename)$/.exec(path)?.[1];
 export const codeOf = input => typeof input.code === 'string' ? input.code.trim().toUpperCase() : '';
 
@@ -187,11 +187,11 @@ export function requestRoom(room, endpoint, input, now) {
     ? { revision: room.revision } : view(room, index);
 }
 
-export function nextBot(room) {
-  return room.game && botAction(room.game);
+export function nextAutomatic(room) {
+  return room.game && automaticAction(room.game);
 }
 
-export function runBot(room, action, now) {
+export function runAutomatic(room, action, now) {
   play(room.game, action.index, { ...action, prompt: room.game.prompt });
   room.revision++;
   room.touched = now;

@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import test from 'node:test';
-import { botAction, gameView, options, play, player, startGame } from '../game.mjs';
+import { automaticAction, botAction, gameView, options, play, player, startGame } from '../game.mjs';
 import { scoreWin, waits } from '../rules.mjs';
 import { makeServer } from '../server.mjs';
 import { TILE_ASSET_IDS, tileFace } from '../public/tiles.js';
+import { createTurnReminder } from '../public/sound.js';
 
 const ordinary = [0, 1, 2, 3, 4, 5, 9, 10, 11, 18, 19, 20, 27, 27];
 const act = (game, seat, action) => play(game, seat, { ...action, prompt: game.prompt });
@@ -95,6 +96,59 @@ test('直接杠红中仍算门清，截图中的普通自摸由三家各付六�
   ]);
   assert.equal(score.points, 6);
   assert.deepEqual(game.players.map(seat => seat.points), [18, -6, -6, -6]);
+});
+
+test('听牌后自动打出普通摸牌，有胡或杠时等待本人', () => {
+  const game = startGame(names.map(name => player(name)));
+  const waiting = ordinary.slice(0, -1);
+  game.seats[0].hand = [...waiting, 14];
+  game.drawn = 14;
+  assert.equal(automaticAction(game), null);
+  game.seats[0].ready = waits(waiting, []);
+  const automatic = automaticAction(game);
+  assert.deepEqual(automatic, { index: 0, type: 'discard', tile: 14 });
+  assert.equal(gameView(game, 0).autoDiscard, true);
+  act(game, automatic.index, automatic);
+  assert.equal(game.seats[0].discards.at(-1).tile, 14);
+
+  const selfDraw = startGame(names.map(name => player(name)));
+  selfDraw.seats[0].hand = [...ordinary];
+  selfDraw.seats[0].ready = [27];
+  selfDraw.drawn = 27;
+  assert.equal(gameView(selfDraw, 0).options.win, true);
+  assert.equal(automaticAction(selfDraw), null);
+
+  const kong = startGame(names.map(name => player(name)));
+  const kongWaiting = [0, 0, 0, 3, 4, 5, 9, 10, 11, 18, 19, 20, 27];
+  kong.seats[0].hand = [...kongWaiting, 0];
+  kong.seats[0].ready = waits(kongWaiting, []);
+  kong.drawn = 0;
+  assert.ok(gameView(kong, 0).options.kongs.some(item => item.tile === 0));
+  assert.equal(automaticAction(kong), null);
+});
+
+test('提示音每五秒触发，同一回合不重置，换人即停止', () => {
+  let lastId = 0;
+  let beeps = 0;
+  const intervals = new Map();
+  const updateReminder = createTurnReminder(() => { beeps++; }, {
+    setInterval(callback, duration) {
+      assert.equal(duration, 5000);
+      intervals.set(++lastId, callback);
+      return lastId;
+    },
+    clearInterval(id) { intervals.delete(id); },
+  });
+  updateReminder('first');
+  updateReminder('first');
+  assert.equal(lastId, 1);
+  assert.equal(beeps, 0);
+  intervals.get(1)();
+  assert.equal(beeps, 1);
+  updateReminder('second');
+  assert.deepEqual([...intervals.keys()], [2]);
+  updateReminder(null);
+  assert.equal(intervals.size, 0);
 });
 
 test('喊听后只允许听口完全不变的杠', () => {

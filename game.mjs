@@ -258,11 +258,25 @@ export function botAction(game) {
   return { index, type: 'discard', tile };
 }
 
+function canAutoDiscard(game, index, allowed) {
+  return Boolean(game.seats[index].ready && Number.isInteger(game.drawn)
+    && allowed.discards?.includes(game.drawn) && !allowed.win && !allowed.kongs.length);
+}
+
+export function automaticAction(game) {
+  const botMove = botAction(game);
+  if (botMove || game.phase !== 'turn') return botMove;
+  const index = game.turn;
+  if (!game.seats[index].ready || !canAutoDiscard(game, index, options(game, index))) return null;
+  return { index, type: 'discard', tile: game.drawn };
+}
+
 export function gameView(game, index) {
   const seat = game.seats[index];
   const drawn = game.phase === 'turn' && game.turn === index ? game.drawn : null;
   const hand = [...seat.hand];
   if (drawn !== null) hand.pop();
+  const allowed = options(game, index);
   return {
     phase: game.phase,
     dealer: game.dealer,
@@ -276,7 +290,8 @@ export function gameView(game, index) {
     drawn,
     waits: seat.ready,
     claim: game.phase === 'claim' ? { from: game.claim.from, tile: game.claim.tile } : null,
-    options: options(game, index),
+    options: allowed,
+    autoDiscard: drawn !== null && canAutoDiscard(game, index, allowed),
     result: game.result,
     seats: game.seats.map((item, position) => ({
       ready: Boolean(item.ready),

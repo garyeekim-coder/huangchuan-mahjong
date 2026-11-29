@@ -1,5 +1,5 @@
 import { nameOf, tileFace } from './tiles.js';
-import { createTableSound } from './sound.js';
+import { createTableSound, createTurnReminder } from './sound.js';
 
 const $ = selector => document.querySelector(selector);
 const lobby = $('#lobby');
@@ -54,6 +54,7 @@ const escape = value => String(value).replace(/[&<>"']/g, character =>
 const money = points => '¥' + (points / 100).toFixed(2);
 const signed = points => (points > 0 ? '+' : '') + points;
 const sound = createTableSound($('#sound-toggle'));
+const setTurnReminder = createTurnReminder(sound.remind);
 $('.sample-hand').innerHTML = [27, 9, 18, 13, 29, 4].map(tile => tileFace(tile)).join('');
 
 function message(text = '') {
@@ -89,12 +90,24 @@ function update(next) {
   render();
 }
 
+function syncTurnReminder() {
+  const game = state?.game;
+  const needsInput = game && (
+    (game.phase === 'turn' && game.turn === state.seat && !game.autoDiscard)
+    || (game.phase === 'claim' && game.options.choices)
+  );
+  const key = needsInput && !busy && !document.hidden && !errorBox.dataset.offline
+    ? [state.code, state.round, game.prompt].join(':') : null;
+  setTurnReminder(key);
+}
+
 function participant(index, playerInfo, seat, active) {
   const name = escape(playerInfo.name);
+  const ring = active ? '<span class="turn-ring" role="img" aria-label="轮到出牌"></span>' : '';
   const tag = seat?.ready ? '<span class="ready-tag">已听</span>' : '';
   const dealer = state.game?.dealer === index ? '<span class="dealer">庄</span>' : '';
   return '<div class="participant' + (active ? ' active' : '') + '">' +
-    '<div><strong>' + name + '</strong>' + dealer + tag + '</div>' +
+    '<div>' + ring + '<strong>' + name + '</strong>' + dealer + tag + '</div>' +
     '<span>' + (index === state.seat ? '你 · ' : playerInfo.bot ? '电脑 · ' : '') +
     signed(playerInfo.points) + ' 分</span></div>';
 }
@@ -147,17 +160,18 @@ function actionButtons(game) {
     return legal.choices.map(type => '<button type="button" data-play="' + type + '"' +
       (type === 'pass' ? ' class="secondary"' : '') + '>' + actionText[type] + '</button>').join('');
   }
-  if (!legal.discards) return '';
+  if (!legal.discards || game.autoDiscard) return '';
   const actions = [];
   if (legal.win) actions.push('<button type="button" data-play="win">自摸</button>');
   for (const kong of legal.kongs) {
     actions.push('<button type="button" class="secondary" data-play="kong" data-value="' + kong.tile +
       '" data-kind="' + kong.kind + '">' + (kong.kind === 'added' ? '回头杠' : '暗杠') + ' ' + nameOf(kong.tile) + '</button>');
   }
-  if (selection !== undefined && legal.discards.includes(selection)) {
-    if (legal.ready[selection]) actions.push('<button type="button" data-play="ready" data-value="' + selection + '">喊听并出牌</button>');
-    actions.push('<button type="button" data-play="discard" data-value="' + selection +
-      '"' + (legal.ready[selection] ? ' class="secondary"' : '') + '>打出' + nameOf(selection) + '</button>');
+  const outgoing = selection ?? (game.waits && game.drawn !== null ? game.drawn : undefined);
+  if (outgoing !== undefined && legal.discards.includes(outgoing)) {
+    if (legal.ready[outgoing]) actions.push('<button type="button" data-play="ready" data-value="' + outgoing + '">喊听并出牌</button>');
+    actions.push('<button type="button" data-play="discard" data-value="' + outgoing +
+      '"' + (legal.ready[outgoing] ? ' class="secondary"' : '') + '>打出' + nameOf(outgoing) + '</button>');
   }
   return actions.join('');
 }
@@ -182,6 +196,7 @@ function results(game) {
 }
 
 function render() {
+  syncTurnReminder();
   lobby.hidden = Boolean(state);
   room.hidden = !state;
   if ((!state || state.game) && renameDialog.open) renameDialog.close();
@@ -212,7 +227,7 @@ function render() {
   const previous = (index + 3) % 4;
   const next = (index + 1) % 4;
   const own = game.seats[index];
-  const playable = game.options.discards ?? [];
+  const playable = game.autoDiscard ? [] : (game.options.discards ?? []);
   const myTile = (tile, drawn = false) => tileFace(tile, {
     action: playable.includes(tile) && (!own.ready || drawn),
     selected: selection === tile && (!own.ready || drawn),
@@ -227,7 +242,7 @@ function render() {
     '<div class="own-area">' + participant(index, state.players[index], own, game.phase === 'turn' && game.turn === index) +
     '<div class="melds">' + melds(own) + '</div></div></div>' +
     '<section class="controls" aria-label="我的手牌"><p id="turn-status" role="status">' + escape(game.status) +
-    (game.claim && !game.options.choices ? ' · 等待其他玩家' : '') + '</p><div class="hand">' +
+    (game.autoDiscard ? ' · 自动出牌' : game.claim && !game.options.choices ? ' · 等待其他玩家' : '') + '</p><div class="hand">' +
     game.hand.map(tile => myTile(tile)).join('') + (game.drawn !== null ? myTile(game.drawn, true) : '') + '</div>' +
     '<p class="waits" id="waits">' + (game.waits ? '听 ' + game.waits.map(nameOf).join('、') :
       preview ? '打出后可喊听 · 等 ' + preview.map(nameOf).join('、') : '') + '</p><div class="buttons" id="moves">' +
@@ -238,6 +253,7 @@ function render() {
 async function perform(endpoint, input, showError = message) {
   if (busy) return false;
   busy = true;
+  syncTurnReminder();
   message();
   try {
     const next = await api(endpoint, input);
@@ -248,6 +264,7 @@ async function perform(endpoint, input, showError = message) {
     return false;
   } finally {
     busy = false;
+    syncTurnReminder();
   }
 }
 
@@ -262,6 +279,7 @@ async function poll() {
     if (errorBox.dataset.offline) {
       delete errorBox.dataset.offline;
       message();
+      syncTurnReminder();
     }
   } catch (error) {
     if (seat !== session) return;
@@ -277,6 +295,7 @@ async function poll() {
     } else {
       errorBox.dataset.offline = 'true';
       message('正在重新连接牌桌…');
+      syncTurnReminder();
     }
   } finally {
     polling = false;
@@ -395,6 +414,7 @@ function pollAgain() {
 }
 
 document.addEventListener('visibilitychange', () => {
+  syncTurnReminder();
   if (!document.hidden) poll();
   pollAgain();
 });

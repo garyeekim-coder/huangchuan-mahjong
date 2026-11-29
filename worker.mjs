@@ -1,6 +1,6 @@
 import {
-  BOT_DELAY, ROOM_LIFETIME, RoomError, adoptRoom, dispatchRoom, endpointOf, newRoom,
-  nextBot, parseInput, requestRoom, runBot,
+  ACTION_DELAY, ROOM_LIFETIME, RoomError, adoptRoom, dispatchRoom, endpointOf, newRoom,
+  nextAutomatic, parseInput, requestRoom, runAutomatic,
 } from './room.mjs';
 
 const maxBodySize = 4096;
@@ -75,7 +75,7 @@ export class RoomStorage {
   }
 
   async save(room, now) {
-    const nextAlarm = nextBot(room) ? now + BOT_DELAY : room.touched + ROOM_LIFETIME;
+    const nextAlarm = nextAutomatic(room) ? now + ACTION_DELAY : room.touched + ROOM_LIFETIME;
     // Durable Objects batch these writes together when neither is awaited before the other.
     await Promise.all([this.storage.put(roomKey, room), this.storage.setAlarm(nextAlarm)]);
   }
@@ -99,7 +99,14 @@ export class RoomStorage {
         room = newRoom(input.code, now);
       }
       const result = requestRoom(room, endpoint, input, now);
-      if (endpoint !== 'state') await this.save(room, now);
+      if (endpoint !== 'state') {
+        await this.save(room, now);
+      } else if (room.game?.phase === 'turn' && room.game.seats[room.game.turn].ready
+        && !room.players[room.game.turn].bot && nextAutomatic(room)) {
+        // Wake an automatic turn already present in a room from the previous version.
+        const alarm = await this.storage.getAlarm();
+        if (alarm === null || alarm > now + ACTION_DELAY) await this.storage.setAlarm(now + ACTION_DELAY);
+      }
       return json(result);
     } catch (error) {
       return errorResponse(error);
@@ -115,9 +122,9 @@ export class RoomStorage {
       await this.storage.deleteAll();
       return;
     }
-    const bot = nextBot(room);
-    if (bot) {
-      runBot(room, bot, now);
+    const action = nextAutomatic(room);
+    if (action) {
+      runAutomatic(room, action, now);
       await this.save(room, now);
     } else {
       await this.storage.setAlarm(expires);

@@ -24,6 +24,17 @@ function tileClick(context, hard) {
   return buffer;
 }
 
+export function createTurnReminder(beep, timers = globalThis) {
+  let activeKey = null;
+  let interval;
+  return key => {
+    if (key === activeKey) return;
+    if (interval !== undefined) timers.clearInterval(interval);
+    activeKey = key;
+    interval = key === null ? undefined : timers.setInterval(beep, 5000);
+  };
+}
+
 export function createTableSound(toggle) {
   const Audio = window.AudioContext ?? window.webkitAudioContext;
   const voices = new Map();
@@ -79,6 +90,25 @@ export function createTableSound(toggle) {
     source.start(when);
   }
 
+  function playTone(pitch, start, volume, duration) {
+    const tone = context.createOscillator();
+    const gain = context.createGain();
+    tone.frequency.value = pitch;
+    gain.gain.setValueAtTime(0, start);
+    gain.gain.linearRampToValueAtTime(volume, start + .014);
+    gain.gain.exponentialRampToValueAtTime(.001, start + duration);
+    tone.connect(gain);
+    gain.connect(output);
+    active.add(tone);
+    tone.onended = () => {
+      active.delete(tone);
+      tone.disconnect();
+      gain.disconnect();
+    };
+    tone.start(start);
+    tone.stop(start + duration + .01);
+  }
+
   function play(events) {
     if (!enabled || context?.state !== 'running' || !events.length) return;
     let when = Math.max(context.currentTime + .015, nextTime);
@@ -94,28 +124,18 @@ export function createTableSound(toggle) {
       if (type === 'kong') playClip(draw, when + .11, .46);
       if (type === 'win') {
         for (const [index, pitch] of [523.25, 659.25, 783.99].entries()) {
-          const tone = context.createOscillator();
-          const gain = context.createGain();
           const start = when + (voice?.duration ?? .14) + .055 + index * .055;
-          tone.frequency.value = pitch;
-          gain.gain.setValueAtTime(0, start);
-          gain.gain.linearRampToValueAtTime(.05, start + .014);
-          gain.gain.exponentialRampToValueAtTime(.001, start + .15);
-          tone.connect(gain);
-          gain.connect(output);
-          active.add(tone);
-          tone.onended = () => {
-            active.delete(tone);
-            tone.disconnect();
-            gain.disconnect();
-          };
-          tone.start(start);
-          tone.stop(start + .16);
+          playTone(pitch, start, .05, .15);
         }
       }
       when += (voice?.duration ?? .14) + .09;
     }
     nextTime = when;
+  }
+
+  function remind() {
+    if (!enabled || context?.state !== 'running') return;
+    playTone(880, context.currentTime + .01, .09, .07);
   }
 
   function renderToggle() {
@@ -141,5 +161,5 @@ export function createTableSound(toggle) {
     document.addEventListener(event, unlock, { capture: true });
   }
   renderToggle();
-  return { play };
+  return { play, remind };
 }
