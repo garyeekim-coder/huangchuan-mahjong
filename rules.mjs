@@ -62,7 +62,7 @@ function scoreShape(hand, melds, shape, selfDraw) {
   const dragons = counts.slice(27);
   const dragonGroups = shape.groups.filter(group => group.kind === 'dragons').length;
 
-  if (melds.every(meld => meld.kind === 'concealed')) addMouth('门清');
+  if (melds.every(meld => meld.kind === 'concealed' || meld.kind === 'open')) addMouth('门清');
   addMouth('上听');
   for (const [suit, name] of ['万', '筒', '条'].entries()) {
     if (!suits.includes(suit)) addMouth('断' + name);
@@ -73,8 +73,11 @@ function scoreShape(hand, melds, shape, selfDraw) {
       addMouth(tileName(tile) + '一坎儿');
     }
   }
-  for (const meld of melds.filter(meld => meld.kind === 'concealed')) {
-    addMouth(tileName(meld.tiles[0]) + '暗杠', 2);
+  for (const meld of melds) {
+    const name = tileName(meld.tiles[0]);
+    if (meld.kind === 'concealed') addMouth(name + '暗杠', 2);
+    else if (meld.kind === 'open') addMouth(name + '明杠');
+    else if (meld.kind === 'added') addMouth(name + '回头杠');
   }
   for (let index = 0; index < dragonGroups; index++) addMouth('一组中发白');
   addMouth(selfDraw ? '自摸' : '点炮胡', selfDraw ? 2 : 1);

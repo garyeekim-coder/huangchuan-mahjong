@@ -63,10 +63,38 @@ test('门清保留暗杠，碰与回头杠不给坎儿，大吊车按五番计',
   const score = scoreWin([29, 29], melds, false);
   assert.equal(valueOf(score.fans, '大吊车'), 5);
   assert.equal(valueOf(score.mouths, '1条暗杠'), 2);
+  assert.equal(valueOf(score.mouths, '1筒回头杠'), 1);
+  assert.equal(valueOf(score.mouths, '中明杠'), 1);
   assert.equal(valueOf(score.mouths, '门清'), undefined);
   assert.equal(score.mouths.filter(item => item.name.endsWith('坎儿')).length, 0);
   const concealed = { kind: 'concealed', tiles: [23, 23, 23, 23] };
   assert.equal(valueOf(scoreWin(ordinary.slice(3), [concealed], false).mouths, '门清'), 1);
+});
+
+test('直接杠红中仍算门清，截图中的普通自摸由三家各付六分', () => {
+  const game = startGame(names.map(name => player(name)), 1);
+  const winningHand = [0, 1, 2, 10, 10, 10, 12, 12, 23, 24, 25];
+  const handBeforeKong = [...winningHand.slice(0, -1), 27, 27, 27];
+  game.seats[0].hand = handBeforeKong;
+  game.seats[0].ready = waits(handBeforeKong, []);
+  game.seats[1].hand = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 15, 27];
+  for (const index of [2, 3]) game.seats[index].hand = ordinary.slice(0, -2).concat(4);
+  game.drawn = 27;
+  game.wall[0] = 25;
+  act(game, 1, { type: 'discard', tile: 27 });
+  act(game, 0, { type: 'kong' });
+  act(game, 0, { type: 'win' });
+  const score = game.result.wins[0];
+  assert.equal(score.fanTotal, 0);
+  assert.deepEqual(score.mouths, [
+    { name: '门清', value: 1 },
+    { name: '上听', value: 1 },
+    { name: '2筒一坎儿', value: 1 },
+    { name: '中明杠', value: 1 },
+    { name: '自摸', value: 2 },
+  ]);
+  assert.equal(score.points, 6);
+  assert.deepEqual(game.players.map(seat => seat.points), [18, -6, -6, -6]);
 });
 
 test('喊听后只允许听口完全不变的杠', () => {
