@@ -50,7 +50,7 @@ export function waits(hand, melds) {
     counts[tile] < 4 && !winningShapes([...hand, tile], melds).next().done);
 }
 
-function scoreShape(hand, melds, shape, selfDraw) {
+function scoreShape(hand, melds, shape, selfDraw, winTile) {
   const mouths = [];
   const fans = [];
   const addMouth = (name, value = 1) => mouths.push({ name, value });
@@ -69,7 +69,9 @@ function scoreShape(hand, melds, shape, selfDraw) {
   }
   if (!tiles.some(tile => tile < 27 && (tile % 9 === 0 || tile % 9 === 8))) addMouth('缺幺');
   for (const tile of TILES) {
-    if (handCounts[tile] >= 3 && !(shape.pairs && handCounts[tile] === 4)) {
+    // A triplet finished by someone else's discard counts like a pong, not a concealed 坎.
+    const own = handCounts[tile] - (!selfDraw && tile === winTile ? 1 : 0);
+    if (own >= 3 && !(shape.pairs && handCounts[tile] === 4)) {
       addMouth(tileName(tile) + '一坎儿');
     }
   }
@@ -119,10 +121,10 @@ function scoreShape(hand, melds, shape, selfDraw) {
   return { mouths, fans, mouthTotal, fanTotal, points: mouthTotal * (fanTotal || 1) };
 }
 
-export function scoreWin(hand, melds, selfDraw) {
+export function scoreWin(hand, melds, selfDraw, winTile = null) {
   let best = null;
   for (const shape of winningShapes(hand, melds)) {
-    const score = scoreShape(hand, melds, shape, selfDraw);
+    const score = scoreShape(hand, melds, shape, selfDraw, winTile);
     if (!best || score.points > best.points) best = score;
   }
   return best;

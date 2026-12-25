@@ -75,7 +75,8 @@ export class RoomStorage {
   }
 
   async save(room, now) {
-    const nextAlarm = nextAutomatic(room) ? now + ACTION_DELAY : room.touched + ROOM_LIFETIME;
+    const automatic = nextAutomatic(room);
+    const nextAlarm = automatic ? Math.max(automatic.at, now + 20) : room.touched + ROOM_LIFETIME;
     // Durable Objects batch these writes together when neither is awaited before the other.
     await Promise.all([this.storage.put(roomKey, room), this.storage.setAlarm(nextAlarm)]);
   }
@@ -101,11 +102,14 @@ export class RoomStorage {
       const result = requestRoom(room, endpoint, input, now);
       if (endpoint !== 'state') {
         await this.save(room, now);
-      } else if (room.game?.phase === 'turn' && room.game.seats[room.game.turn].ready
-        && !room.players[room.game.turn].bot && nextAutomatic(room)) {
-        // Wake an automatic turn already present in a room from the previous version.
-        const alarm = await this.storage.getAlarm();
-        if (alarm === null || alarm > now + ACTION_DELAY) await this.storage.setAlarm(now + ACTION_DELAY);
+      } else if (room.game && room.game.promptAt === undefined) {
+        // Wake a timeout or automatic move in a room saved by an earlier version.
+        const automatic = nextAutomatic(room);
+        if (automatic) {
+          const due = Math.max(automatic.at, now + 20);
+          const alarm = await this.storage.getAlarm();
+          if (alarm === null || alarm > due) await this.storage.setAlarm(due);
+        }
       }
       return json(result);
     } catch (error) {
@@ -123,11 +127,11 @@ export class RoomStorage {
       return;
     }
     const action = nextAutomatic(room);
-    if (action) {
+    if (action && action.at <= now + ACTION_DELAY) {
       runAutomatic(room, action, now);
       await this.save(room, now);
     } else {
-      await this.storage.setAlarm(expires);
+      await this.storage.setAlarm(action ? action.at : expires);
     }
   }
 }

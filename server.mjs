@@ -4,7 +4,7 @@ import { networkInterfaces } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { TILE_ASSET_DIRECTORY, TILE_ASSET_IDS } from './public/tiles.js';
 import {
-  ACTION_DELAY, ROOM_LIFETIME, RoomError, adoptRoom, dispatchRoom, endpointOf, newRoom,
+  ROOM_LIFETIME, RoomError, adoptRoom, dispatchRoom, endpointOf, newRoom,
   nextAutomatic, parseInput, requestRoom, runAutomatic,
 } from './room.mjs';
 
@@ -46,13 +46,17 @@ async function readBody(request) {
 
 function advanceAutomatic(room) {
   if (room.timer) return;
-  const action = nextAutomatic(room);
-  if (!action) return;
+  const planned = nextAutomatic(room);
+  if (!planned) return;
   room.timer = setTimeout(() => {
     room.timer = null;
-    runAutomatic(room, action, Date.now());
+    const now = Date.now();
+    const action = nextAutomatic(room);
+    if (action && action.at <= now + 20) runAutomatic(room, action, now);
     advanceAutomatic(room);
-  }, ACTION_DELAY);
+  }, Math.max(0, planned.at - Date.now()));
+  // The listening server keeps the process alive; a pending timeout alone should not.
+  room.timer.unref?.();
 }
 
 function cancelAutomatic(room) {
@@ -113,7 +117,7 @@ export function makeServer() {
           return result;
         }
         const result = requestRoom(room, operation, payload, now);
-        if (['start', 'play', 'reopen'].includes(operation)) {
+        if (['start', 'play', 'reopen', 'trust'].includes(operation)) {
           cancelAutomatic(room);
           advanceAutomatic(room);
         }

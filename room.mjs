@@ -1,10 +1,10 @@
 import { randomBytes, randomInt } from 'node:crypto';
-import { automaticAction, gameView, play, player, startGame } from './game.mjs';
+import { automaticAction, gameView, play, player, startGame, timeoutAction, waitingTimeout } from './game.mjs';
 
 const alphabet = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 export const ROOM_LIFETIME = 12 * 60 * 60 * 1000;
 export const ACTION_DELAY = 380;
-export const endpointOf = path => /^\/api\/(create|join|state|start|play|reopen|rename)$/.exec(path)?.[1];
+export const endpointOf = path => /^\/api\/(create|join|state|start|play|reopen|rename|trust)$/.exec(path)?.[1];
 export const codeOf = input => typeof input.code === 'string' ? input.code.trim().toUpperCase() : '';
 
 export function randomCode() {
@@ -37,14 +37,32 @@ export function newRoom(code, now) {
   return { code, players: [], tokens: [], round: 0, revision: 0, game: null, touched: now };
 }
 
-function view(room, index) {
+// Remember when the table last changed, so timeouts count from that moment.
+function stamp(room, now) {
+  const game = room.game;
+  if (game && game.stampedPrompt !== game.prompt) {
+    game.stampedPrompt = game.prompt;
+    game.promptAt = now;
+  }
+}
+
+const promptStart = room => room.game.promptAt ?? room.touched;
+
+function timeLeft(room, index, now) {
+  const game = room.game;
+  if (!game || game.phase === 'ended' || room.players[index]?.bot) return null;
+  const limit = waitingTimeout(game, index);
+  return limit === null ? null : Math.max(0, promptStart(room) + limit - now);
+}
+
+function view(room, index, now = Date.now()) {
   return {
     code: room.code,
     seat: index,
     round: room.round,
     revision: room.revision,
     players: room.players.map(({ name, points, bot }) => ({ name, points, bot })),
-    game: room.game && gameView(room.game, index),
+    game: room.game && { ...gameView(room.game, index), timeLeft: timeLeft(room, index, now) },
   };
 }
 
@@ -166,10 +184,10 @@ export function requestRoom(room, endpoint, input, now) {
   }
   if (endpoint === 'start') {
     if (index !== 0) throw new RoomError('请等房主开局。');
-    if (room.players.length < 2) throw new RoomError('至少需要两位真人才能开始。');
     if (room.game && room.game.phase !== 'ended') throw new RoomError('这局还在进行中。');
     while (room.players.length < 4) room.players.push(player('电脑 ' + (room.players.length + 1), true));
-    room.game = startGame(room.players, room.round % 4);
+    const dealer = room.game ? room.game.nextDealer ?? room.round % 4 : 0;
+    room.game = startGame(room.players, dealer);
     room.round++;
     room.revision++;
   }
@@ -180,19 +198,40 @@ export function requestRoom(room, endpoint, input, now) {
     } catch (error) {
       throw new RoomError(error.message);
     }
+    room.game.seats[index].trustee = false;
     room.revision++;
   }
-  if (endpoint !== 'state') room.touched = now;
+  if (endpoint === 'trust') {
+    if (!room.game || input.round !== room.round) throw new RoomError('牌局已更新。');
+    if (room.game.seats[index].trustee) {
+      room.game.seats[index].trustee = false;
+      room.revision++;
+    }
+  }
+  if (endpoint !== 'state') {
+    room.touched = now;
+    stamp(room, now);
+  }
   return input.knownRevision === room.revision && endpoint === 'state'
-    ? { revision: room.revision } : view(room, index);
+    ? { revision: room.revision } : view(room, index, now);
 }
 
+// The next move the server makes on its own and the time it is due: a bot, a 托管 player, or a timeout.
 export function nextAutomatic(room) {
-  return room.game && automaticAction(room.game);
+  const game = room.game;
+  if (!game || game.phase === 'ended') return null;
+  const start = promptStart(room);
+  const immediate = automaticAction(game);
+  if (immediate) return { ...immediate, at: start + ACTION_DELAY };
+  const late = timeoutAction(game);
+  return late && { ...late, at: start + late.delay };
 }
 
 export function runAutomatic(room, action, now) {
-  play(room.game, action.index, { ...action, prompt: room.game.prompt });
+  const { index, type, tile, kind, timeout } = action;
+  play(room.game, index, { type, tile, kind, prompt: room.game.prompt });
+  if (timeout === 'turn') room.game.seats[index].trustee = true;
   room.revision++;
   room.touched = now;
+  stamp(room, now);
 }

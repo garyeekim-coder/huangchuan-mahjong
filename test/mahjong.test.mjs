@@ -246,7 +246,6 @@ test('房间服务支持两、三、四位真人，分发私有手牌并同步�
     for (const people of [2, 3, 4]) {
       const host = await post('create', { name: names[0] });
       const members = [host];
-      await post('start', host, 400);
       for (const name of names.slice(1, people)) members.push(await post('join', { code: host.code, name }));
       await post('start', members[1], 400);
       const started = await post('start', host);

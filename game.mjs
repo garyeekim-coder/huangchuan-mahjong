@@ -2,6 +2,8 @@ import { randomInt } from 'node:crypto';
 import { TILES, scoreWin, tileCounts, tileName, waits } from './rules.mjs';
 
 const order = (a, b) => a - b;
+export const CLAIM_TIMEOUT = 15000;
+export const TURN_TIMEOUT = 30000;
 const next = seat => (seat + 1) % 4;
 const sameTiles = (first, second) => first.join(',') === second.join(',');
 
@@ -151,6 +153,16 @@ function resolveClaims(game) {
   const { from, tile, answers } = claim;
   const ordered = [...claim.options.keys()];
   const winners = ordered.filter(seat => answers.get(seat) === 'win');
+  if (claim.robbing) {
+    if (winners.length) {
+      removeTiles(game.seats[from].hand, tile, 1);
+      finish(game, winners, from, tile);
+      return;
+    }
+    game.claim = null;
+    completeKong(game, from, tile, 'added');
+    return;
+  }
   if (winners.length) {
     game.seats[from].discards.at(-1).claimed = true;
     finish(game, winners, from, tile);
@@ -180,12 +192,41 @@ function resolveClaims(game) {
   }
 }
 
+function completeKong(game, index, tile, kind) {
+  applyKong(game.seats[index], tile, kind);
+  recordSound(game, 'kong');
+  draw(game, index, true);
+  if (game.phase === 'turn') {
+    game.status = game.players[index].name + (kind === 'added' ? '回头杠' : '暗杠') + '，已补牌';
+  }
+}
+
+// 抢杠胡: before an added kong completes, ready players waiting on that tile may win on it.
+function offerRobbing(game, index, tile) {
+  const offered = new Map();
+  for (let distance = 1; distance < 4; distance++) {
+    const other = (index + distance) % 4;
+    const opponent = game.seats[other];
+    if (opponent.ready?.includes(tile) && scoreWin([...opponent.hand, tile], opponent.melds, false, tile)) {
+      offered.set(other, { choices: ['pass', 'win'] });
+    }
+  }
+  if (!offered.size) return false;
+  game.phase = 'claim';
+  game.prompt++;
+  game.drawn = null;
+  game.claim = { from: index, tile, options: offered, answers: new Map(), robbing: true };
+  game.status = game.players[index].name + '回头杠' + tileName(tile) + '，可以抢杠胡';
+  recordSound(game, 'kong');
+  return true;
+}
+
 function finish(game, winners, from, tile) {
   const transfers = [];
   const wins = winners.map(index => {
     const seat = game.seats[index];
     const hand = from === null ? [...seat.hand] : [...seat.hand, tile];
-    const score = scoreWin(hand, seat.melds, from === null);
+    const score = scoreWin(hand, seat.melds, from === null, from === null ? null : tile);
     const payers = from === null ? [0, 1, 2, 3].filter(payer => payer !== index) : [from];
     for (const payer of payers) {
       game.players[payer].points -= score.points;
@@ -196,8 +237,11 @@ function finish(game, winners, from, tile) {
   });
   game.phase = 'ended';
   game.prompt++;
-  game.result = { wins, transfers, from };
-  game.status = wins.length ? (from === null ? '自摸' : winners.length > 1 ? '一炮多响' : '点炮胡') : '流局';
+  // The winner deals next; with several winners, the player who gave the tile does. A draw keeps the dealer.
+  game.nextDealer = winners.length > 1 ? from : winners.length ? winners[0] : game.dealer;
+  game.result = { wins, transfers, from, robbedKong: Boolean(game.claim?.robbing) };
+  game.status = wins.length
+    ? (from === null ? '自摸' : game.claim?.robbing ? '抢杠胡' : winners.length > 1 ? '一炮多响' : '点炮胡') : '流局';
   if (wins.length) recordSound(game, 'win');
 }
 
@@ -215,10 +259,8 @@ export function play(game, index, action) {
   }
   const { tile } = action;
   if (action.type === 'kong' && allowed.kongs?.some(item => item.tile === tile && item.kind === action.kind)) {
-    applyKong(game.seats[index], tile, action.kind);
-    recordSound(game, 'kong');
-    draw(game, index, true);
-    game.status = game.players[index].name + (action.kind === 'added' ? '回头杠' : '暗杠') + '，已补牌';
+    if (action.kind === 'added' && offerRobbing(game, index, tile)) return;
+    completeKong(game, index, tile, action.kind);
     return;
   }
   if (action.type === 'ready' && allowed.ready?.[tile]) {
@@ -248,14 +290,23 @@ export function botAction(game) {
   if (allowed.kongs.length) return { index, type: 'kong', ...allowed.kongs[0] };
   const bestReady = Object.entries(allowed.ready).sort((first, second) => second[1].length - first[1].length)[0];
   if (bestReady) return { index, type: 'ready', tile: Number(bestReady[0]) };
+  return { index, type: 'discard', tile: weakestDiscard(game, index, allowed) };
+}
+
+function weakestDiscard(game, index, allowed) {
   const counts = tileCounts(game.seats[index].hand);
   const value = tile => {
     const neighbors = tile < 27 ? [-2, -1, 1, 2].filter(offset =>
       tile % 9 + offset >= 0 && tile % 9 + offset < 9 && counts[tile + offset]).length : 0;
     return counts[tile] * 4 + neighbors;
   };
-  const tile = [...allowed.discards].sort((first, second) => value(first) - value(second))[0];
-  return { index, type: 'discard', tile };
+  return [...allowed.discards].sort((first, second) => value(first) - value(second))[0];
+}
+
+// The tile a timed-out or 托管 player throws: the one just drawn, or the weakest tile after a pong.
+function fallbackDiscard(game, index, allowed) {
+  return Number.isInteger(game.drawn) && allowed.discards.includes(game.drawn)
+    ? game.drawn : weakestDiscard(game, index, allowed);
 }
 
 function canAutoDiscard(game, index, allowed) {
@@ -265,10 +316,47 @@ function canAutoDiscard(game, index, allowed) {
 
 export function automaticAction(game) {
   const botMove = botAction(game);
-  if (botMove || game.phase !== 'turn') return botMove;
+  if (botMove) return botMove;
+  if (game.phase === 'claim') {
+    // 托管 players pass at once, but a chance to win still waits for the normal timeout.
+    for (const [index, offer] of game.claim.options) {
+      if (game.claim.answers.has(index) || !game.seats[index].trustee) continue;
+      if (!offer.choices.includes('win')) return { index, type: 'pass' };
+    }
+    return null;
+  }
+  if (game.phase !== 'turn') return null;
   const index = game.turn;
-  if (!game.seats[index].ready || !canAutoDiscard(game, index, options(game, index))) return null;
-  return { index, type: 'discard', tile: game.drawn };
+  const allowed = options(game, index);
+  if (game.seats[index].ready && canAutoDiscard(game, index, allowed)) {
+    return { index, type: 'discard', tile: game.drawn };
+  }
+  if (game.seats[index].trustee && !allowed.win) {
+    return { index, type: 'discard', tile: fallbackDiscard(game, index, allowed) };
+  }
+  return null;
+}
+
+// What happens to a human who has not answered in time: pass a claim, or throw a tile and go 托管.
+export function timeoutAction(game) {
+  if (game.phase === 'claim') {
+    for (const index of game.claim.options.keys()) {
+      if (!game.claim.answers.has(index) && !game.players[index].bot) {
+        return { index, type: 'pass', timeout: 'claim', delay: CLAIM_TIMEOUT };
+      }
+    }
+    return null;
+  }
+  if (game.phase !== 'turn' || game.players[game.turn].bot) return null;
+  const index = game.turn;
+  const allowed = options(game, index);
+  if (!allowed.discards?.length) return null;
+  return { index, type: 'discard', tile: fallbackDiscard(game, index, allowed), timeout: 'turn', delay: TURN_TIMEOUT };
+}
+
+export function waitingTimeout(game, index) {
+  if (game.phase === 'claim') return game.claim.options.has(index) && !game.claim.answers.has(index) ? CLAIM_TIMEOUT : null;
+  return game.phase === 'turn' && game.turn === index ? TURN_TIMEOUT : null;
 }
 
 export function gameView(game, index) {
@@ -295,6 +383,7 @@ export function gameView(game, index) {
     result: game.result,
     seats: game.seats.map((item, position) => ({
       ready: Boolean(item.ready),
+      trustee: Boolean(item.trustee),
       handSize: item.hand.length,
       discards: item.discards,
       melds: item.melds.map(meld => ({

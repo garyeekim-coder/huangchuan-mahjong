@@ -19,6 +19,7 @@ let joining = false;
 let busy = false;
 let polling = false;
 let pollTimer;
+let deadline = null;
 
 function loadSeat(storage) {
   try {
@@ -87,16 +88,29 @@ function update(next) {
     sound.play(events.slice(-8));
   }
   state = next;
+  deadline = Number.isFinite(next.game?.timeLeft) ? performance.now() + next.game.timeLeft : null;
   render();
 }
 
+function needsInput(game) {
+  return Boolean(game && ((game.phase === 'turn' && game.turn === state.seat && !game.autoDiscard)
+    || (game.phase === 'claim' && game.options.choices)));
+}
+
+function countdownText() {
+  if (deadline === null || !needsInput(state?.game)) return '';
+  const seconds = Math.max(0, Math.ceil((deadline - performance.now()) / 1000));
+  return ' · 还剩 ' + seconds + ' 秒' + (state.game.phase === 'claim' ? '，超时自动过' : '，超时自动出牌并托管');
+}
+
+setInterval(() => {
+  const label = document.getElementById('countdown');
+  if (label) label.textContent = countdownText();
+}, 500);
+
 function syncTurnReminder() {
   const game = state?.game;
-  const needsInput = game && (
-    (game.phase === 'turn' && game.turn === state.seat && !game.autoDiscard)
-    || (game.phase === 'claim' && game.options.choices)
-  );
-  const key = needsInput && !busy && !document.hidden && !errorBox.dataset.offline
+  const key = needsInput(game) && !busy && !document.hidden && !errorBox.dataset.offline
     ? [state.code, state.round, game.prompt].join(':') : null;
   setTurnReminder(key);
 }
@@ -104,7 +118,8 @@ function syncTurnReminder() {
 function participant(index, playerInfo, seat, active) {
   const name = escape(playerInfo.name);
   const ring = active ? '<span class="turn-ring" role="img" aria-label="轮到出牌"></span>' : '';
-  const tag = seat?.ready ? '<span class="ready-tag">已听</span>' : '';
+  const tag = (seat?.ready ? '<span class="ready-tag">已听</span>' : '') +
+    (seat?.trustee ? '<span class="ready-tag trustee-tag">托管</span>' : '');
   const dealer = state.game?.dealer === index ? '<span class="dealer">庄</span>' : '';
   return '<div class="participant' + (active ? ' active' : '') + '">' +
     '<div>' + ring + '<strong>' + name + '</strong>' + dealer + tag + '</div>' +
@@ -155,6 +170,12 @@ function restoreRiverScroll(positions) {
 }
 
 function actionButtons(game) {
+  const trust = game.seats[state.seat].trustee
+    ? '<button type="button" class="secondary" data-trust>取消托管</button>' : '';
+  return trust + playButtons(game);
+}
+
+function playButtons(game) {
   const legal = game.options;
   if (legal.choices) {
     return legal.choices.map(type => '<button type="button" data-play="' + type + '"' +
@@ -214,9 +235,9 @@ function render() {
   if (!game) {
     const slots = Array.from({ length: 4 }, (_, index) =>
       state.players[index] ? participant(index, state.players[index]) : '<div class="participant empty">空位</div>');
-    room.innerHTML = info + '<div class="waiting"><h2>等朋友入座</h2><p>把房间码发给朋友。至少两位真人，开始时电脑补齐空位。</p>' +
+    room.innerHTML = info + '<div class="waiting"><h2>等朋友入座</h2><p>把房间码发给朋友一起打，也可以一个人直接开始，空位由电脑补齐。开局后朋友不能再加入。</p>' +
       '<div class="slots">' + slots.join('') + '</div><div class="buttons">' + (state.seat === 0 ?
-        '<button type="button" data-start' + (state.players.length < 2 ? ' disabled' : '') + '>开始打牌</button>' :
+        '<button type="button" data-start>' + (state.players.length < 2 ? '一个人打（对三个电脑）' : '开始打牌') + '</button>' :
         '<p>等房主开局。</p>') +
       '<button type="button" class="secondary" data-invite>复制邀请链接</button>' +
       '<button type="button" class="secondary" data-rename>修改昵称</button></div></div>';
@@ -242,7 +263,8 @@ function render() {
     '<div class="own-area">' + participant(index, state.players[index], own, game.phase === 'turn' && game.turn === index) +
     '<div class="melds">' + melds(own) + '</div></div></div>' +
     '<section class="controls" aria-label="我的手牌"><p id="turn-status" role="status">' + escape(game.status) +
-    (game.autoDiscard ? ' · 自动出牌' : game.claim && !game.options.choices ? ' · 等待其他玩家' : '') + '</p><div class="hand">' +
+    (game.autoDiscard ? ' · 自动出牌' : game.claim && !game.options.choices ? ' · 等待其他玩家' : '') +
+    '<span id="countdown">' + countdownText() + '</span></p><div class="hand">' +
     game.hand.map(tile => myTile(tile)).join('') + (game.drawn !== null ? myTile(game.drawn, true) : '') + '</div>' +
     '<p class="waits" id="waits">' + (game.waits ? '听 ' + game.waits.map(nameOf).join('、') :
       preview ? '打出后可喊听 · 等 ' + preview.map(nameOf).join('、') : '') + '</p><div class="buttons" id="moves">' +
@@ -386,6 +408,8 @@ room.addEventListener('click', async event => {
     $('#new-name').select();
   } else if ('start' in button.dataset) {
     perform('start', session);
+  } else if ('trust' in button.dataset) {
+    perform('trust', { ...session, round: state.round });
   } else if ('tile' in button.dataset) {
     const chosen = Number(button.dataset.tile);
     selection = selection === chosen ? undefined : chosen;

@@ -136,6 +136,7 @@ form input { color: var(--ink); background: #0e1b17; min-height: 46px; width: 10
 @keyframes turn-ring { to { transform: rotate(1turn); } }
 .participant.empty { color: var(--muted); }
 .dealer, .ready-tag { color: var(--accent); font-size: 11px; }
+.trustee-tag { margin-left: 4px; padding: 0 5px; border: 1px solid #d98b6f; border-radius: 4px; color: #f0a98d; }
 .table {
   display: grid;
   grid-template-columns: minmax(60px, 1fr) minmax(0, 2.8fr) minmax(60px, 1fr);
